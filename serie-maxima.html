@@ -37,12 +37,16 @@
         .section { background:rgba(255,255,255,.96); border:1px solid rgba(180,140,30,.2); border-radius:16px; padding:24px; margin-bottom:24px; box-shadow:0 5px 16px rgba(27,86,113,.12); }
         .section h3 { color:var(--blue); font-size:25px; margin:0 0 16px; padding-bottom:10px; border-bottom:2px solid #e5e7eb; }
         .table-wrapper { overflow-x:auto; }
-        table { width:100%; min-width:850px; border-collapse:collapse; font-size:14px; }
+        table { width:100%; min-width:620px; border-collapse:collapse; font-size:14px; }
         th,td { padding:12px 9px; text-align:center; border-bottom:1px solid #d2e1ea; }
         th { background:var(--blue); color:#fff; font-weight:800; }
-        th:nth-child(2),td:nth-child(2) { text-align:left; }
-        td:nth-child(2) { font-weight:700; }
+        th:nth-child(3),td:nth-child(3) { text-align:left; }
+        td:nth-child(3) { font-weight:700; }
         .position { font-weight:800; }
+        .trend { font-size:23px; font-weight:900; line-height:1; }
+        .trend-up { color:#16803c; }
+        .trend-down { color:#d02020; }
+        .trend-same,.trend-unknown { color:#000; }
         tr.champion td { background:#fff2c0; }
         tr.top-four td { background:#f1f8ed; }
         tr.minus-zone td { background:#fff1f1; }
@@ -89,21 +93,19 @@
                 <thead>
                     <tr>
                         <th>Pos.</th>
+                        <th>Var.</th>
                         <th>Squadra</th>
                         <th>PT</th>
                         <th>PP</th>
                         <th>PG</th>
-                        <th>CA</th>
-                        <th>CC</th>
-                        <th>CD</th>
-                        <th>TC</th>
                         <th>Diff.</th>
                     </tr>
                 </thead>
 
-                <tbody id="classifica-corpo"><tr><td colspan="10">Caricamento dati...</td></tr></tbody>
+                <tbody id="classifica-corpo"><tr><td colspan="7">Caricamento dati...</td></tr></tbody>
             </table>
         </div>
+        <p class="archive-note"><span class="trend trend-up">↑</span> In salita &nbsp; <span class="trend trend-down">↓</span> In discesa &nbsp; <span class="trend trend-same">=</span> Invariata &nbsp; — Confronto non disponibile</p>
     </section>
 
     <section class="section">
@@ -160,7 +162,7 @@ const statoClassifica = document.getElementById("stato-classifica");
 const numero = n => Number(n).toLocaleString("it-IT", {maximumFractionDigits:1});
 const normalizza = s => String(s || "").trim().toLocaleLowerCase("it-IT").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
-// Totali ufficiali al termine della 3Âª giornata: base storica fissa.
+// Totali ufficiali al termine della 3ª giornata: base storica fissa.
 const BASE_G3 = [
   ["PROFONDA AURORA",237], ["VAIENTUS",237], ["MONACO DI BARRIERA",231.5],
   ["REAL DORATOM",222.5], ["EVERTOR",220.5], ["DINAMO SIENA",219.5],
@@ -209,12 +211,20 @@ async function aggiornaClassifica() {
     else if (i>=12) tr.className="minus-zone";
     const posizione = classifica.findIndex(t=>Math.abs(t.pt-s.pt)<0.00001)+1;
     const diff = i===0 ? "-" : numero(classifica[i-1].pt-s.pt);
-    const valori = [posizione,s.nome,numero(s.pt),ultima===3?"-":numero(s.pp),ultima===3?"-":numero(s.pg),"-","-","-","-",diff];
+    const precedente = ultima===3 ? null : 1 + classifica.filter(t=>t.pp>s.pp+0.00001).length;
+    const variazione = precedente===null ? null : precedente-posizione;
+    const simbolo = variazione===null ? "—" : variazione>0 ? "↑" : variazione<0 ? "↓" : "=";
+    const valori = [posizione,simbolo,s.nome,numero(s.pt),ultima===3?"-":numero(s.pp),ultima===3?"-":numero(s.pg),diff];
     valori.forEach((val,col)=>{
       const td=document.createElement("td");
       td.textContent=val;
       if(col===0) td.className="position";
-      if([2,3,4].includes(col)) {const strong=document.createElement("strong");strong.textContent=val;td.replaceChildren(strong);}
+      if(col===1) {
+        td.className="trend "+(variazione===null?"trend-unknown":variazione>0?"trend-up":variazione<0?"trend-down":"trend-same");
+        td.title=variazione===null?"Classifica precedente non disponibile":variazione===0?"Posizione invariata":`${variazione>0?"Salita":"Discesa"} di ${Math.abs(variazione)} posizioni (da ${precedente} a ${posizione})`;
+        td.setAttribute("aria-label",td.title);
+      }
+      if([3,4,5].includes(col)) {const strong=document.createElement("strong");strong.textContent=val;td.replaceChildren(strong);}
       tr.appendChild(td);
     });
     corpoClassifica.appendChild(tr);
