@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+
+<html lang="it">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>La Pagina Sportiva · Edizione 14 | LEFABAM</title>
+<style>
+:root{--blue:#0756b8;--deep:#06366f;--yellow:#ffd21a;--paper:#fffdf8;--ink:#152238;--line:#d9dee7;--soft:#f3f7fc}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#dcecff,#f7f9fc 38%,#eaf2fb);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+.topnav{background:linear-gradient(180deg,#06366f,#07529d);padding:14px 20px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;position:sticky;top:0;z-index:10;box-shadow:0 3px 14px #0002}
+.topnav a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 13px;border-radius:9px}.topnav a:hover{background:#ffffff20}.topnav a.active{background:var(--yellow);color:#07366d}
+.page{max-width:1180px;margin:24px auto 50px;padding:0 18px}.paper{background:var(--paper);box-shadow:0 12px 40px #06366f22;border:1px solid #d6dce6;padding:18px 24px 34px}
+.masthead{width:100%;display:block;height:auto;max-height:250px;object-fit:cover;object-position:center 32%;border-bottom:1px solid #d8dde6}
+.edition{display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid var(--blue);padding:9px 2px 8px;font-size:13px;font-weight:700;letter-spacing:.4px}.edition span:nth-child(2){color:#555}
+.hero{text-align:center;padding:22px 8px 18px;border-bottom:1px solid var(--line)}.kicker{font-size:13px;color:var(--blue);font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-family:Georgia,serif;font-size:clamp(34px,5vw,62px);line-height:.98;margin:8px 0 10px;color:#082e62}.hero .dek{font-size:18px;color:#46546b;max-width:850px;margin:auto;line-height:1.4}
+.main-grid{display:grid;grid-template-columns:1.7fr .9fr;gap:22px;padding-top:22px}.article{border-bottom:1px solid var(--line);padding-bottom:20px}.article h2,.side h2,.section-title{font-family:Georgia,serif;margin:0 0 9px;color:#082e62}.article h2{font-size:30px}.article .lead{font-size:18px;font-weight:700;line-height:1.45}.article p,.side p,.story p{line-height:1.62;margin:9px 0}
+.photo{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#d8e8fb,#9fc4eb);display:flex;align-items:center;justify-content:center;color:#24568e;font-weight:800;font-size:18px;border:1px solid #b8cbe0;margin:15px 0}.caption{font-size:12px;color:#68768b;font-style:italic}
+.side{border-left:4px solid var(--yellow);padding-left:18px}.side .box{border-bottom:1px solid var(--line);padding:0 0 15px;margin-bottom:16px}.side .box:last-child{border-bottom:0}.tag{display:inline-block;background:var(--blue);color:#fff;font-size:11px;font-weight:800;padding:5px 8px;margin-bottom:7px;text-transform:uppercase}
+.stories{margin-top:26px}.story{border-top:5px solid var(--blue);padding:17px 0 20px}.story h2{font-family:Georgia,serif;font-size:29px;color:#082e62;margin:0 0 6px}.story .intro{font-weight:700;font-size:17px;margin-bottom:13px}.story-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}.mini{background:var(--soft);border:1px solid #d7e0ec;padding:15px}.mini h3{font-family:Georgia,serif;color:#082e62;margin:0 0 7px;font-size:20px}.mini p{margin:0}.signature{margin-top:13px;font-weight:800;color:var(--blue)}
+.opinions{margin-top:24px;border-top:5px solid var(--blue);padding-top:16px}.opinion-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.opinion{background:#f3f7fc;border:1px solid #d7e0ec;padding:16px;position:relative}.opinion:before{content:'“';position:absolute;right:12px;top:-9px;font:700 60px Georgia;color:#cbd9ec}.opinion .name{font-weight:800;color:var(--blue);font-size:13px}.opinion h3{font-family:Georgia,serif;margin:5px 0 8px;font-size:20px}.opinion p{line-height:1.62;margin:0}
+.editorial{margin-top:24px;background:#083a76;color:#fff;padding:20px 22px;border-left:8px solid var(--yellow)}.editorial h2{font-family:Georgia,serif;margin:0 0 7px;color:#fff;font-size:28px}.editorial .label{color:var(--yellow);font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:1.4px}.editorial p{line-height:1.65;margin:9px 0}.editorial .signature{color:var(--yellow)}
+.strip{margin-top:24px;background:#083a76;color:#fff;padding:18px 20px}.strip h2{color:#fff;font-family:Georgia,serif;margin:0 0 12px}.briefs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.brief{border-top:2px solid var(--yellow);padding-top:9px}.brief b{display:block;color:var(--yellow);margin-bottom:5px}.footer{text-align:center;margin-top:25px;color:#657287;font-size:12px}
+@media(max-width:800px){.main-grid,.story-grid,.opinion-grid,.briefs{grid-template-columns:1fr}.side{border-left:0;border-top:4px solid var(--yellow);padding:16px 0 0}.edition{flex-direction:column;gap:5px}.paper{padding:12px}.masthead{max-height:180px}}
+
+/* Fascia istituzionale LEFABAM */
+.lefabam-topbar{background:linear-gradient(180deg,#052c66,#084aa8);border-bottom:4px solid #ffe500;box-shadow:0 3px 14px #0002;padding:14px 20px}
+.lefabam-topbar-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1fr minmax(0,2.4fr) 1fr;align-items:center;gap:12px}
+.lefabam-topbar .header-side{display:flex}.lefabam-topbar .header-right{justify-content:flex-end}
+.lefabam-topbar .header-nav-button{display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#06366f;border-radius:9px;text-decoration:none;padding:11px 16px;font-weight:800;font-size:14px}
+.lefabam-topbar .header-nav-button:hover{background:#ffe500}
+.lefabam-topbar .header-brand{text-align:center;color:#ffe500}
+.lefabam-topbar .header-title{font-weight:900;letter-spacing:.7px;font-size:clamp(14px,2vw,22px)}
+.lefabam-topbar .header-subtitle{font-size:12px;color:#fff;margin-top:4px}
+@media(max-width:600px){.lefabam-topbar{padding:12px 9px}.lefabam-topbar-inner{grid-template-columns:1fr 1fr;gap:10px}.lefabam-topbar .header-brand{grid-row:1;grid-column:1/-1}.lefabam-topbar .header-left{grid-row:2;grid-column:1}.lefabam-topbar .header-right{grid-row:2;grid-column:2}.lefabam-topbar .header-nav-button{font-size:12px;padding:9px 11px}}
+
+/* Edizione 05: titolo calibrato e commento del direttore in spalla */
+.hero h1{font-size:clamp(31px,4.45vw,58px);line-height:1.06;letter-spacing:-1.1px;max-width:1100px;margin:10px auto 13px;text-wrap:balance}
+.main-grid{grid-template-columns:minmax(0,1.65fr) minmax(285px,1fr);align-items:start;gap:22px}
+.main-grid .article h2{margin-top:24px;font-size:29px}
+.side .editorial{margin-top:18px;padding:19px 17px;border-left:5px solid var(--yellow)}
+.side .editorial h2{font-size:25px;line-height:1.14}
+.side .editorial p{font-size:15px;line-height:1.55}
+@media(max-width:800px){.main-grid{grid-template-columns:1fr}.hero h1{font-size:clamp(27px,7vw,44px);letter-spacing:-.5px}.side .editorial{margin-top:15px}}
+
+/* Titoli della prima pagina: versione a tutta larghezza */
+.hero{padding:20px 0 18px}
+.hero h1{font-family:Georgia,serif;font-weight:900;font-size:clamp(39px,6.4vw,78px);line-height:.98;letter-spacing:-2.5px;max-width:none;width:100%;margin:0 auto 14px;text-align:center;text-wrap:initial}
+.hero .dek{font-size:clamp(13px,1.5vw,17px);font-weight:600;max-width:none;width:100%;line-height:1.3;white-space:nowrap;letter-spacing:-.3px}
+@media(max-width:800px){.hero h1{font-size:clamp(29px,6.6vw,52px);letter-spacing:-1.3px}.hero .dek{white-space:normal;font-size:15px}}
+@media(max-width:420px){.hero h1{font-size:clamp(25px,6.7vw,32px);letter-spacing:-1px}}
+
+/* Edizione 06: risultati di Apertura */
+.results-heading{font-family:Georgia,serif;color:#082e62;margin:20px 0 10px}.results-wrap{overflow-x:auto}.results-table{width:100%;border-collapse:collapse;font-size:15px}.results-table th{background:#083a76;color:white;text-align:left;padding:12px}.results-table td{border-bottom:1px solid #d9dee7;padding:12px}.results-table td:last-child,.results-table th:last-child{text-align:center;font-weight:800;white-space:nowrap}.results-table tbody tr:nth-child(even){background:#f3f7fc}
+
+/* Edizione 07 */
+.hero h1{font-size:clamp(32px,5.5vw,69px);line-height:1.04;letter-spacing:-1.6px;text-wrap:balance}.hero .dek{white-space:normal;max-width:920px;margin:auto}.results-table th,.results-table td{padding:10px 8px}.results-table td:last-child{color:#0756b8}@media(max-width:650px){.hero h1{font-size:clamp(29px,8vw,45px)}.results-table{font-size:12px}}
+/* Edizione 07 — impaginazione compatta e testi giustificati */
+.hero{padding:14px 0 13px}
+.hero h1{font-size:clamp(27px,4.3vw,53px);line-height:1.05;letter-spacing:-1.5px;white-space:nowrap;text-wrap:nowrap;margin:5px auto 8px}
+.hero .dek{font-size:clamp(11px,1.15vw,14px);line-height:1.3;max-width:none;white-space:nowrap;letter-spacing:-.3px}
+.main-grid{grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr);gap:18px;padding-top:16px}
+.main-grid .article h2{font-size:clamp(14px,1.52vw,19px);line-height:1.18;letter-spacing:-.5px;white-space:nowrap;margin:15px 0 7px}
+.article .lead{font-size:16px;line-height:1.35}
+.article p,.side p,.story p,.editorial p,.mini p,.opinion p,.brief p{ text-align:justify; text-justify:inter-word; hyphens:auto; overflow-wrap:break-word }
+.article p,.side p,.story p{line-height:1.5;margin:7px 0}
+.main-grid .article .photo{margin:11px 0}
+.side .box{padding-bottom:10px;margin-bottom:12px}
+.side .editorial{margin-top:12px;padding:14px 15px}
+.side .editorial p{font-size:14px;line-height:1.45;margin:7px 0}
+.side .editorial h2{font-size:23px}
+.stories{margin-top:18px}.story{padding:12px 0 15px}
+@media(max-width:900px){.hero .dek{white-space:normal;font-size:13px}.main-grid .article h2{white-space:normal;font-size:clamp(19px,3vw,25px)}}
+@media(max-width:800px){.hero h1{font-size:clamp(19px,5.1vw,37px);letter-spacing:-.8px}.main-grid{grid-template-columns:1fr}.hero .dek{white-space:normal}}
+@media(max-width:420px){.hero h1{font-size:clamp(16px,4.8vw,21px);letter-spacing:-.5px}}
+.edition{display:grid;grid-template-columns:minmax(95px,1fr) auto minmax(95px,1fr);gap:12px;align-items:center;flex-direction:row}
+.edition span:first-child{text-align:left}
+.edition span:nth-child(2){text-align:center;color:var(--ink);white-space:nowrap}
+.edition span:last-child{text-align:right}
+@media(max-width:700px){.edition{grid-template-columns:1fr 1fr;gap:7px;font-size:11px}.edition span:nth-child(2){grid-column:1/-1;grid-row:1;white-space:normal}.edition span:first-child{grid-column:1;grid-row:2}.edition span:last-child{grid-column:2;grid-row:2}}
+</style>
+<style>.editorial-photo{display:block;width:100%;height:auto;margin:16px 0 5px;border:2px solid #e6c45b;border-radius:5px}.qualification-tables{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.qualification-tables h3{font-family:Georgia,serif;color:#082e62}.qualification-tables .results-table td:last-child{text-align:right}.qualification-tables .results-table th:last-child{text-align:right}@media(max-width:750px){.qualification-tables{grid-template-columns:1fr}}</style><style>@media(max-width:1100px){.hero h1{white-space:normal;text-wrap:balance}} .main-grid .article h2{white-space:normal!important;font-size:clamp(19px,2.1vw,27px)!important;line-height:1.16} .main-grid .article .photo{max-height:600px;object-fit:contain} .editorial-photo{max-height:400px;object-fit:cover;object-position:center}
+.hero h1{white-space:normal;text-wrap:balance}
+</style></head>
+<body>
+<header class="lefabam-topbar">
+<div class="lefabam-topbar-inner">
+<div class="header-side header-left"><a class="header-nav-button" href="index.html">⌂ Home</a></div>
+<div aria-label="Lega Fantacalcio Barriera dell'M" class="header-brand">
+<div class="header-title">LEGA FANTACALCIO BARRIERA DELL'M</div>
+<div class="header-subtitle">Portale ufficiale della lega</div>
+</div>
+<div class="header-side header-right"><a class="header-nav-button" href="lefabam-online.html">Portale OnLine</a></div>
+</div>
+</header>
+<main class="page"><section class="paper">
+<img alt="La Pagina Sportiva - testata" class="masthead" src="pagina_sportiva_testata.png"/>
+<div class="edition"><span>N. 14</span><span>PERIODICO INFORMATICO UFFICIALE DELLA LEFABAM</span><span>23 DICEMBRE 2026</span></div>
+<header class="hero"><div class="kicker">Torneo di Apertura · Andata delle semifinali</div><h1>PROFONDA, MANITA DA FINALE!</h1><div class="dek">Lobe travolto per 5–0, Intertor corsaro a Siena. In campionato un super Vaientus accorcia sulla vetta.</div></header>
+<div class="main-grid"><article class="article"><span class="tag">Il focus di Natis Rich</span><p class="lead">Profonda Aurora e Intertor conquistano l’andata delle semifinali del Torneo di Apertura, ma con margini molto diversi.</p><img alt="Barella e Odgaard" class="photo" src="semifinali-14.png" style="display:block;height:auto;aspect-ratio:auto;object-fit:contain"/><div class="caption">Nicolò Barella (Profonda Aurora) e Jens Odgaard (Intertor). Elaborazione grafica LEFABAM.</div><h2>PROFONDA AURORA – LOBE UNITED 5–0</h2><p>Una dimostrazione di forza impressionante. La Profonda Aurora rifila cinque reti al Lobe United e mette una seria ipoteca sulla qualificazione alla finale. La formazione che domina la Serie Maxima conferma la propria competitività anche nelle coppe. A Nicolò Barella dedichiamo un posto nella nostra immagine di giornata.</p><p>Per il Lobe si prospetta un’impresa quasi proibitiva al ritorno. Il verdetto non è ancora definitivo, ma il divario maturato all’andata lascia ben pochi margini di errore.</p><h2>DINAMO SIENA – INTERTOR 1–2</h2><p>L’Intertor conquista un preziosissimo successo esterno nella seconda semifinale. Odgaard è l’altro protagonista della nostra copertina, mentre la Dinamo dovrà cercare di ribaltare il risultato nella gara di ritorno.</p><p>A differenza dell’altra semifinale, il confronto rimane apertissimo. Una sola rete separa le due società e tutto può ancora accadere.</p><div class="signature">✍ Natis Rich</div></article>
+<aside class="side"><section class="editorial"><div class="label">Il Punto del Direttore</div><h2>Campioni del mondo. E adesso, date loro spazio!</h2><p>Il 13 dicembre 2026 rappresenta una data storica per il calcio italiano. Gli Azzurrini di Daniele Franceschini hanno conquistato il Mondiale Under 17 in Qatar, battendo la Spagna per 3–1 grazie alle reti di Landi, Perillo e Casagrande. Un successo che arriva dopo il titolo europeo conquistato a giugno.</p><p>Possibile che un Paese capace di produrre giovani calciatori di tale valore incontri così tante difficoltà nel valorizzarli a livello professionistico?</p><p>Troppo spesso le nostre società preferiscono investire su giocatori provenienti dall’estero anziché concedere fiducia ai ragazzi cresciuti nei propri vivai. Non è una questione di nazionalità, ma di programmazione, coraggio e lungimiranza.</p><p>Anche Claudio Ranieri ha rivolto un appello alle società italiane dopo il trionfo mondiale. Un giovane deve poter giocare, sbagliare, crescere e maturare. Non può essere giudicato dopo una manciata di minuti in Serie A.</p><p>Questi ragazzi hanno dimostrato di poter competere contro le migliori scuole calcistiche del mondo. Ora spetta alle società non disperdere questo patrimonio.</p><p><strong>Il talento italiano esiste. Abbiamo appena conquistato il mondo. Abbiamo il coraggio di crederci?</strong></p><p><img alt="Italia Under 17, festeggiamenti per il titolo mondiale" class="editorial-photo" src="italia-under-17-campione-del-mondo.webp" style="max-height:none;object-fit:contain"/><div class="caption">Gli Azzurrini festeggiano il titolo mondiale Under 17 in Qatar.</div></p><div class="signature">✍ Candito Cannatò · Direttore</div></section><a href="https://www.rainews.it/maratona/2026/12/calcio-mondiali-u17-under17-finale-italia-spagna-aggiornamenti-diretta-gol-video-230c8457-c163-4092-b283-c238dc0fd501.html" style="display:block;margin-top:16px;color:#0756b8;font-weight:bold">Gli Azzurrini alzano la coppa: immagini e video su RaiNews →</a></aside></div>
+<section class="stories"><div class="story"><span class="tag">Serie Maxima · 14ª giornata</span><h2>Vaientus, una rincorsa da applausi!</h2><p class="intro">Novantacinque punti! Il Vaientus recupera altre 9,5 lunghezze sulla capolista.</p><p>La Profonda Aurora continua a macinare punti: 85,5 nel turno e 1105,5 complessivi. Eppure il Vaientus, con una prestazione straordinaria da 95 punti, raggiunge quota 1082,5 e riduce il distacco da 32,5 a 23. Due giornate fa erano 36. Il merito è soprattutto quello di non aver mai mollato.</p><p>L’Intertor resta terzo a 54,5 punti dalla vetta. Spartak, Dinamo ed Evertor conservano le rispettive posizioni, così come Tomcat e Monaco; il Real Doratom scende al nono posto, a mezzo punto dal Taurinorum, che risale dalla tredicesima alla decima piazza grazie a 80 punti.</p><p>Wild Eagles resta undicesimo, Lobe scende al dodicesimo posto e Zuluzebra al tredicesimo. Da sottolineare gli 80,5 punti del Castel di Iemma, ora a una sola lunghezza dalla Zuluzebra.</p><p>La Profonda resta la squadra da battere, ma questo Vaientus merita davvero un applauso.</p><div class="signature">✍ Kiara Velaconto</div></div></section>
+<section class="stories"><div class="story"><span class="tag">Serie Minus · 9ª giornata</span><h2>Bostonese tiene il passo, Evertor Under vede il podio</h2><p class="intro">Scialc e Bostonese firmano entrambi 36,5 punti: invariato il distacco di 61 lunghezze.</p><p>Lo Scialc 104 sale a 383,5 punti, il Bostonese a 322,5. Il dato più interessante riguarda l’Evertor Under, che con 35,5 punti si porta a sole otto lunghezze dall’Ippo Thamus 1996.</p><p>Invariate le posizioni di CSKA Pisa, Intertor Under e Jumbo A.F.T., racchiuse in appena 9,5 punti. Lo Sportaki torna ottavo, superando lo Skibidibodi grazie a 29 punti.</p><p>Il Cohiba scavalca il Bin Faita, mentre in coda l’Atlantica B.P., anch’essa autrice di 29 punti, riduce a 10,5 lunghezze il ritardo dal Santos. La capolista mantiene un vantaggio rassicurante, ma alle sue spalle il campionato continua a regalare interessanti duelli.</p><div class="signature">✍ C. Antosi Amme</div></div></section>
+<section class="stories" id="archivio-storico"><div class="story"><span class="tag">Tutte le uscite</span><h2>Archivio storico de La Pagina Sportiva</h2><p class="intro">Rileggi i numeri del giornale ufficiale della LEFABAM.</p><p><a href="archivio-pagina-sportiva/index.html" style="display:inline-block;background:#0756b8;color:white;text-decoration:none;padding:12px 18px;border-radius:8px;font-weight:800">Consulta l'archivio →</a></p></div></section>
+<div class="footer">Lega Fantacalcio Barriera dell'M · La Pagina Sportiva · Edizione n. 14</div></section></main>
+</body>
+</html>
