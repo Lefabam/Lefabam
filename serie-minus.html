@@ -21,7 +21,7 @@
     table { width: 100%; border-collapse: collapse; min-width: 650px; }
     th, td { padding: 12px 10px; border-bottom: 1px solid #e5e7eb; text-align: center; }
     th { background: #084aa8; color: #fff; font-weight: bold; }
-    td:nth-child(2) { text-align: left; font-weight: 600; }
+    td:nth-child(3) { text-align: left; font-weight: 600; }
     tbody tr:hover td { background: #f9fafb; }
     .position { width: 55px; font-weight: bold; }
     .champion { background: #fff7d6; font-weight: bold; }
@@ -44,6 +44,14 @@
     .result-item strong { font-size: 18px; white-space: nowrap; }
     footer { text-align: center; padding: 30px 20px; color: #6b7280; font-size: 14px; }
     @media (max-width:700px) { .topbar { padding: 12px; } .nav-link { padding: 10px 11px; font-size: 13px; } .home-link { font-size: 21px; padding: 7px 10px; } .logo-area { padding: 24px 15px; } .competition-logo { max-height: 210px; } .section { padding: 18px; } }
+    .variation { width: 55px; text-align:center; font-weight:900; font-size:18px; }
+    .up { color:#16803c; } .down { color:#c62828; } .same { color:#111; }
+    .result-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap:18px; }
+    .daily-table { min-width:0; table-layout:auto; }
+    .daily-table td:nth-child(2) { text-align:left; font-weight:600; }
+    .daily-table td:nth-child(3) { text-align:center; font-weight:700; }
+    .daily-table th,.daily-table td { padding:10px 8px; }
+    @media(max-width:700px) { .result-list { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -60,11 +68,11 @@
     <p id="classificaStato" class="status" role="status">Caricamento della classifica ufficiale…</p>
     <div class="table-wrapper">
       <table>
-        <thead><tr><th>Pos.</th><th>Squadra</th><th>PT</th><th>PP</th><th>PG</th></tr></thead>
-        <tbody id="classificaBody"><tr><td colspan="5" class="empty">Caricamento…</td></tr></tbody>
+        <thead><tr><th>Pos.</th><th>Var.</th><th>Squadra</th><th>PT</th><th>PP</th><th>PG</th></tr></thead>
+        <tbody id="classificaBody"><tr><td colspan="6" class="empty">Caricamento…</td></tr></tbody>
       </table>
     </div>
-    <p class="small-note">PT = punti totali; PP = punti delle giornate precedenti; PG = punti dell’ultima giornata pubblicata.</p>
+    <p class="small-note"><span class="up">↑</span> Sale · <span class="down">↓</span> Scende · <span class="same">=</span> Invariata · — Non disponibile.<br>PT = punti totali; PP = punti delle giornate precedenti; PG = punti dell’ultima giornata pubblicata.</p>
   </section>
   <section class="section">
     <h3>Punteggi di giornata</h3>
@@ -116,7 +124,7 @@
     tbody.replaceChildren();
     const tr = document.createElement('tr');
     const td = document.createElement('td');
-    td.colSpan = 5;
+    td.colSpan = 6;
     td.className = 'empty';
     td.textContent = testo;
     tr.appendChild(td);
@@ -137,10 +145,20 @@
     return classifica;
   }
 
+  function assegnaPosizioni(elenco, campo) {
+    let posizione = 0;
+    return elenco.map((s,i) => {
+      if (i === 0 || s[campo] !== elenco[i-1][campo]) posizione = i+1;
+      return {...s, posizione};
+    });
+  }
+
   function disegnaClassifica() {
     const giornate = [...new Set(datiMinus.map(r => r.giornata))].sort((a,b) => a-b);
     const ultima = giornate[giornate.length-1];
-    const classifica = classificaFino(ultima);
+    const classifica = assegnaPosizioni(classificaFino(ultima), 'totale');
+    const precedente = giornate.length > 1 ? assegnaPosizioni(classificaFino(giornate[giornate.length-2]), 'totale') : [];
+    const posPrecedenti = new Map(precedente.map(s => [s.societa,s.posizione]));
     tbody.replaceChildren();
     classifica.forEach((s,i) => {
       const tr = document.createElement('tr');
@@ -148,11 +166,19 @@
       else if (i < 4) tr.className = 'top-four';
       const pg = s.giornate.get(ultima);
       const pp = s.totale - (pg ?? 0);
-      const celle = [String(i+1),s.societa,formatoPunti(s.totale),formatoPunti(pp),pg === undefined ? '—' : formatoPunti(pg)];
+      const prima = posPrecedenti.get(s.societa);
+      const variazione = prima === undefined ? null : prima - s.posizione;
+      const simbolo = variazione === null ? '—' : variazione > 0 ? '↑' : variazione < 0 ? '↓' : '=';
+      const celle = [String(s.posizione),simbolo,s.societa,formatoPunti(s.totale),formatoPunti(pp),pg === undefined ? '—' : formatoPunti(pg)];
       celle.forEach((val,j) => {
         const td = document.createElement('td');
         td.textContent = val;
         if (j === 0) td.className = 'position';
+        if (j === 1) {
+          td.className = 'variation ' + (variazione === null ? '' : variazione > 0 ? 'up' : variazione < 0 ? 'down' : 'same');
+          td.title = variazione === null ? 'Confronto non disponibile' : variazione === 0 ? 'Posizione invariata' : `${variazione > 0 ? 'Sale' : 'Scende'} di ${Math.abs(variazione)} pos.`;
+          td.setAttribute('aria-label',td.title);
+        }
         tr.appendChild(td);
       });
       tbody.appendChild(tr);
@@ -171,16 +197,25 @@
       risultatiGiornata.textContent = 'Nessun risultato per questa giornata.';
       return;
     }
-    risultati.forEach(r => {
-      const card = document.createElement('div');
-      card.className = 'result-item';
-      const nome = document.createElement('span');
-      nome.textContent = r.societa;
-      const punti = document.createElement('strong');
-      punti.textContent = formatoPunti(r.punteggio);
-      card.append(nome,punti);
-      risultatiGiornata.appendChild(card);
-    });
+    const graduatoria = assegnaPosizioni(risultati, 'punteggio');
+    const meta = Math.ceil(graduatoria.length / 2);
+    for (const gruppo of [graduatoria.slice(0,meta),graduatoria.slice(meta)]) {
+      if (!gruppo.length) continue;
+      const tabella = document.createElement('table');
+      tabella.className = 'daily-table';
+      tabella.innerHTML = '<thead><tr><th>Pos.</th><th>Squadra</th><th>PG</th></tr></thead><tbody></tbody>';
+      for (const r of gruppo) {
+        const tr = document.createElement('tr');
+        if (r.posizione === 1) tr.className = 'champion';
+        for (const valore of [r.posizione,r.societa,formatoPunti(r.punteggio)]) {
+          const td = document.createElement('td');
+          td.textContent = valore;
+          tr.appendChild(td);
+        }
+        tabella.tBodies[0].appendChild(tr);
+      }
+      risultatiGiornata.appendChild(tabella);
+    }
   }
 
   async function caricaRisultati() {
