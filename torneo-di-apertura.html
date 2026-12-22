@@ -347,13 +347,13 @@ footer:before,footer:after{
                     <div class="match-label">Semifinale 1</div>
                     <div class="team placeholder"><span class="team-name">PROFONDA</span><span class="score">–</span></div>
                     <div class="team placeholder"><span class="team-name">LOBE</span><span class="score">–</span></div>
-                <div class="gara-extra"><span>ANDATA</span><button class="leg-result" type="button" data-leg="andata" disabled>—</button><span>RITORNO</span><button class="leg-result" type="button" data-leg="ritorno" disabled>—</button></div></div>
+                <div class="gara-extra"><span>ANDATA</span><button class="leg-result" type="button" data-leg="andata" data-score="5-0" data-maxima-giornata="14" disabled>—</button><span>RITORNO</span><button class="leg-result" type="button" data-leg="ritorno" disabled>—</button></div></div>
 
                 <div class="match semifinale semifinale-2">
                     <div class="match-label">Semifinale 2</div>
                     <div class="team placeholder"><span class="team-name">DINAMO</span><span class="score">–</span></div>
                     <div class="team placeholder"><span class="team-name">INTERTOR</span><span class="score">–</span></div>
-                <div class="gara-extra"><span>ANDATA</span><button class="leg-result" type="button" data-leg="andata" disabled>—</button><span>RITORNO</span><button class="leg-result" type="button" data-leg="ritorno" disabled>—</button></div></div>
+                <div class="gara-extra"><span>ANDATA</span><button class="leg-result" type="button" data-leg="andata" data-score="1-2" data-maxima-giornata="14" disabled>—</button><span>RITORNO</span><button class="leg-result" type="button" data-leg="ritorno" disabled>—</button></div></div>
 
                 <div class="trofeo-finale">
                     <img src="trofeo-apertura.png" alt="Trofeo del Torneo di Apertura">
@@ -424,7 +424,18 @@ footer:before,footer:after{
    btn.disabled=!(valid&&Number.isInteger(day)&&day>0&&names.every(n=>n&&!/^Vincente/i.test(n)));
    if(!btn.disabled){btn.title=btn.dataset.dts?'Dinamo–Castel: 1–1 al 90°; 2–1 d.t.s. — Apri i tabellini ufficiali':'Apri i tabellini ufficiali';btn.setAttribute('aria-label',`Apri tabellini ${names[0]} - ${names[1]}, ${btn.dataset.leg}`);}
   });
-  if(legs.some(b=>!/^\d+\s*[-–:]\s*\d+$/.test(b.dataset.score||'')))return;
+  if(legs.some(b=>!/^\d+\s*[-–:]\s*\d+$/.test(b.dataset.score||''))){
+    if(match.classList.contains('semifinale')){
+      const played=legs.filter(b=>/^\d+\s*[-–:]\s*\d+$/.test(b.dataset.score||''));
+      if(played.length && scores.length===2){
+        const partial=played.map(b=>b.dataset.score.split(/[-–:]/).map(Number));
+        scores[0].textContent=partial.reduce((sum,p)=>sum+p[0],0);
+        scores[1].textContent=partial.reduce((sum,p)=>sum+p[1],0);
+        status.textContent='· dopo andata';
+      }
+    }
+    return;
+  }
   const parsed=legs.map(b=>b.dataset.score.split(/[-–:]/).map(Number));
   const goals=[parsed.reduce((s,x)=>s+x[0],0),parsed.reduce((s,x)=>s+x[1],0)];
   if(scores.length===2){scores[0].textContent=goals[0];scores[1].textContent=goals[1];}
