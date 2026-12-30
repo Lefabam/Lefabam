@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rose — Lega Fantacalcio Barriera dell'M</title>
+<title>Rose e Liberi — Lega Fantacalcio Barriera dell'M</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#063b69,#0b5b91,#0d78a5);color:#123b58}
 header{background:#062c52;padding:18px;border-radius:0 0 32px 32px}.nav{max-width:1250px;margin:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.nav a{color:#fff;text-decoration:none;font-weight:700;padding:9px 12px;border-radius:20px;background:#ffffff14}.nav a:hover{background:#f5c928;color:#082f50}
@@ -41,12 +41,12 @@ header {
     color: #043077;
 }
 
-/* Titolo Le Rose */
+/* Titolo Rose e Liberi */
 .hero h1 {
     color: #ffe500;
 }
 
-/* Pulsanti Maxima e Minus */
+/* Pulsanti Maxima, Minus e Liberi */
 .controls button {
     background: #ffffff;
     color: #043077;
@@ -101,16 +101,58 @@ footer {
     color: #ffffff;
 }
 
+
+/* Giocatori liberi */
+.free-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:#fff;border:2px solid #ffe500;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 6px 16px #04307744}
+.free-field{display:flex;flex-direction:column;gap:6px;flex:1 1 175px;font-size:.82rem;font-weight:800;color:#043077}
+.free-field:first-child{flex:2 1 230px}
+.free-field input,.free-field select{font:inherit;font-weight:400;padding:10px 12px;width:100%;border:1px solid #b5cbe6;border-radius:8px;color:#17385d;background:#f8fbff;min-width:0}
+.free-field input:focus,.free-field select:focus{outline:2px solid #094baa;outline-offset:2px}
+.free-count,.free-source{color:#fff;font-size:.86rem}
+.free-count{font-weight:800;margin:18px 0 10px}
+.free-source{line-height:1.55;margin-top:18px}
+.free-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.free-grid.single{grid-template-columns:minmax(0,500px);justify-content:center}
+.free-card{background:#fff;border:2px solid #ffe500;border-radius:14px;overflow:hidden;box-shadow:0 8px 22px #04307755;min-width:0}
+.free-card h3{margin:0;background:#ffe500;color:#043077;font-size:1rem;text-align:center;padding:13px 10px}
+.free-card table{width:100%;border-collapse:collapse;font-size:.82rem;table-layout:auto}
+.free-card th,.free-card td{text-align:left;padding:9px 7px;border-bottom:1px solid #e1eaf2}
+.free-card th{font-size:.72rem;background:#edf5ff;color:#043077}
+.free-card th:last-child,.free-card td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.free-card td:first-child{font-weight:700;overflow-wrap:anywhere}
+.free-card td:nth-child(2){font-size:.75rem;color:#486581;overflow-wrap:anywhere}
+.free-card tr:last-child td{border-bottom:0}
+.free-empty{margin:0;background:#fff;padding:18px;border-radius:12px;text-align:center;grid-column:1/-1}
+@media(max-width:1050px){.free-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.free-grid{grid-template-columns:minmax(0,1fr)}.free-toolbar{padding:10px;gap:10px}.free-field{flex-basis:125px}}
 </style></head><body>
 <header><nav class="nav">
 <a href="index.html">Home</a><a href="calendario.html">Calendario</a><a href="la-pagina-sportiva.html">La Pagina Sportiva</a><a href="risultati.html">I Risultati</a><a href="competizioni.html">Le Competizioni</a><a href="lefabam-online.html">Portale OnLine</a>
 </nav></header>
-<main><section class="hero"><h1>Le Rose</h1><p>Lega Fantacalcio Barriera dell'M · Stagione 2026/27</p></section>
+<main><section class="hero"><h1>Rose e Liberi</h1><p>Lega Fantacalcio Barriera dell'M · Stagione 2026/27</p></section>
 <div style="text-align:center;color:#fff;font-weight:800;margin:-4px 15px 14px;font-size:.88rem">P = Portieri &nbsp; · &nbsp; D = Difensori &nbsp; · &nbsp; C = Centrocampisti &nbsp; · &nbsp; A = Attaccanti</div>
-<div class="controls"><button class="active" onclick="show('maxima',this)">Serie Maxima</button><button onclick="show('minus',this)">Serie Minus</button></div>
+<div class="controls"><button class="active" onclick="show('maxima',this)">Serie Maxima</button><button onclick="show('minus',this)">Serie Minus</button><button onclick="show('liberi',this)">Liberi</button></div>
 <div class="note" id="minus-note" style="display:none"><div class="note-box"><strong>Serie Minus:</strong> il posto n. 1 è riservato al portiere della società di Serie Maxima collegata e rimane temporaneamente da completare.</div></div>
 <section id="maxima" class="section"><h2 class="section-title">Serie Maxima · 14 società</h2><div id="maxGrid" class="grid"></div></section>
-<section id="minus" class="section" style="display:none"><h2 class="section-title">Serie Minus · 14 società</h2><div id="minusGrid" class="grid"></div></section></main>
+<section id="minus" class="section" style="display:none"><h2 class="section-title">Serie Minus · 14 società</h2><div id="minusGrid" class="grid"></div></section>
+<section id="liberi" class="section" style="display:none">
+  <h2 class="section-title">Giocatori liberi</h2>
+  <div class="free-toolbar">
+    <label class="free-field">Cerca giocatore o squadra
+      <input type="search" id="free-search" placeholder="Es. Rossi, Torino" autocomplete="off">
+    </label>
+    <label class="free-field">Ruolo
+      <select id="free-role"><option value="">Tutti i ruoli</option><option value="P">Portieri</option><option value="D">Difensori</option><option value="C">Centrocampisti</option><option value="A">Attaccanti</option></select>
+    </label>
+    <label class="free-field">Ordina per
+      <select id="free-sort"><option value="name">Nome (A-Z)</option><option value="quote">Quotazione (decrescente)</option></select>
+    </label>
+  </div>
+  <p id="free-count" class="free-count" aria-live="polite"></p>
+  <div id="freeGrid" class="free-grid"></div>
+  <p class="free-source">Elenco ricavato dalle rose LEFABAM e dal listone Fantacalcio 2026/27 fornito il 30 dicembre 2026. Non comprende i calciatori ceduti.</p>
+</section>
+</main>
 <footer>Lega Fantacalcio Barriera dell'M · Stagione 2026/27</footer>
 <script>
 const maxima = {
@@ -167,6 +209,112 @@ function makeCard(name,players,isMinus){
 }
 for(const [n,p] of Object.entries(maxima))document.getElementById("maxGrid").innerHTML+=makeCard(n,p,false);
 for(const [n,p] of Object.entries(minus))document.getElementById("minusGrid").innerHTML+=makeCard(n,p,true);
+
+// Listone attivo (foglio Tutti). I calciatori del foglio Ceduti non sono inclusi.
+const listone = [["Mandas","P","Lazio",19],["Skorupski","P","Bologna",16],["Butez","P","Como",15],["Maignan","P","Milan",14],["Caprile","P","Cagliari",13],["Milinkovic-Savic V.","P","Napoli",13],["Svilar","P","Roma",13],["Vicario","P","Juventus",13],["Daffara","P","Parma",11],["Stankovic F.","P","Venezia",11],["Carnesecchi","P","Atalanta",10],["Perri","P","Torino",9],["Palmisani","P","Frosinone",8],["Bijlow","P","Genoa",8],["Martinez Jo.","P","Inter",8],["Provedel","P","Inter",7],["Falcone","P","Lecce",7],["Meret","P","Napoli",6],["Gollini","P","Roma",6],["Muric","P","Sassuolo",6],["Okoye","P","Udinese",6],["Sanchez Ro.","P","Como",5],["Tornqvist","P","Monza",4],["De Gea","P","Fiorentina",4],["Thiam","P","Monza",4],["Corvi","P","Parma",4],["Sportiello","P","Atalanta",3],["Pessina Mas.","P","Bologna",2],["Christensen O.","P","Fiorentina",2],["Turati","P","Sassuolo",2],["Happonen","P","Bologna",1],["Sherri","P","Cagliari",1],["Vigorito","P","Como",1],["Lezzerini","P","Fiorentina",1],["Desplanches","P","Frosinone",1],["Lolic","P","Frosinone",1],["Sommariva","P","Genoa",1],["Stolz","P","Genoa",1],["Di Gennaro","P","Inter",1],["Pinsoglio","P","Juventus",1],["Motta","P","Lazio",1],["Renzetti","P","Lazio",1],["Terracciano","P","Milan",1],["Torriani","P","Milan",1],["Strajnar","P","Monza",1],["Contini","P","Napoli",1],["De Marzi","P","Roma",1],["Russo A.","P","Sassuolo",1],["Mascardi","P","Torino",1],["Siviero","P","Torino",1],["Padelli","P","Udinese",1],["Grandi","P","Venezia",1],["Pozzi","P","Venezia",1],["Satalino","P","Sassuolo",1],["Penev","P","Lecce",1],["Pisseri","P","Frosinone",1],["Radunovic","P","Cagliari",1],["Montipò","P","Venezia",1],["Bleve","P","Lecce",1],["Grabara","P","Juventus",1],["Mrozek","P","Udinese",1],["Ghidotti","P","Parma",1],["Pompei","P","Atalanta",1],["Neto","P","Juventus",1],["Vasquez D.","P","Roma",1],["Sonzogni","P","Atalanta",1],["Ramon","D","Como",23],["Wesley","D","Roma",20],["Dimarco","D","Inter",19],["Bremer","D","Juventus",19],["Miranda J.","D","Bologna",17],["Tavares N.","D","Lazio",17],["Carlos Augusto","D","Inter",16],["Gila","D","Milan",16],["Mangas","D","Monza",16],["Hainaut","D","Venezia",16],["Balerdi","D","Roma",16],["Kaiki","D","Como",15],["Jimenez A.","D","Fiorentina",15],["Hermoso","D","Roma",15],["Kamara H.","D","Udinese",14],["Oyono A.","D","Frosinone",13],["Provstgaard","D","Lazio",13],["Floriani Mussolini","D","Lazio",13],["Molina N.","D","Roma",13],["Lulli","D","Roma",13],["Belghali","D","Torino",13],["Casale","D","Bologna",12],["Bisseck","D","Inter",12],["Tomori","D","Milan",12],["Abankwah","D","Udinese",12],["Couto","D","Como",12],["Bracaglia","D","Frosinone",11],["Tiago Gabriel","D","Lecce",11],["Pavlovic","D","Milan",11],["Rrahmani","D","Napoli",11],["Ghilardi","D","Roma",11],["Ndicka","D","Roma",11],["Theate","D","Bologna",11],["Bastoni","D","Inter",10],["Di Lorenzo","D","Napoli",10],["Doig","D","Sassuolo",10],["Goglichidze","D","Monza",10],["Zortea","D","Bologna",9],["Monterisi","D","Frosinone",9],["Akanji","D","Inter",9],["Gatti","D","Juventus",9],["Kalulu","D","Juventus",9],["Mancini","D","Roma",9],["Comuzzo","D","Torino",9],["Darmian","D","Bologna",9],["Kempf","D","Como",8],["Valle","D","Como",8],["Doekhi","D","Lazio",8],["De Winter","D","Milan",8],["Kouadio","D","Monza",8],["Birindelli","D","Monza",8],["Mazzocchi","D","Venezia",8],["Valeri","D","Parma",8],["Coco","D","Torino",8],["Bellanova","D","Atalanta",7],["Pedraza","D","Lazio",7],["Gallo","D","Lecce",7],["Ziolkowski","D","Monza",7],["Ismajli","D","Torino",7],["Chalobah T.","D","Como",7],["Terzic","D","Frosinone",7],["Favasuli","D","Napoli",7],["Alaba","D","Udinese",7],["Joao Mario","D","Fiorentina",6],["Ostigard","D","Genoa",6],["Stones","D","Inter",6],["Celik","D","Juventus",6],["Cabal","D","Juventus",6],["Cambiaso","D","Juventus",6],["Carboni A.","D","Monza",6],["Spinazzola","D","Napoli",6],["Delprato","D","Parma",6],["Idzes","D","Sassuolo",6],["Palma","D","Udinese",6],["Solet","D","Udinese",6],["Spence","D","Inter",6],["Leysen F.","D","Sassuolo",6],["Ehizibue","D","Genoa",6],["Leite","D","Lazio",6],["Scalvini","D","Atalanta",5],["Kolasinac","D","Atalanta",5],["Lucumì","D","Juventus",5],["Zè Pedro","D","Cagliari",5],["Rodriguez Ju.","D","Cagliari",5],["Pongracic","D","Fiorentina",5],["Valdepenas","D","Fiorentina",5],["Calvani","D","Frosinone",5],["Vasquez","D","Genoa",5],["Siebert","D","Lecce",5],["Veiga D.","D","Lecce",5],["Beukema","D","Napoli",5],["Marin R.","D","Napoli",5],["Olivera","D","Napoli",5],["Troilo","D","Parma",5],["Comert","D","Torino",5],["Vojvoda","D","Udinese",5],["Haps","D","Venezia",5],["Odenthal","D","Sassuolo",5],["Fortini","D","Torino",5],["Zappacosta","D","Atalanta",4],["Bernasconi","D","Atalanta",4],["Heggem","D","Bologna",4],["Obert","D","Cagliari",4],["Viery","D","Fiorentina",4],["Marcandalli","D","Genoa",4],["Kelly L.","D","Juventus",4],["Diawara S.","D","Milan",4],["Bartesaghi","D","Milan",4],["Lucchesi","D","Monza",4],["Ndiaye","D","Parma",4],["Koulierakis","D","Roma",4],["Kabasele","D","Udinese",4],["Zanoli","D","Udinese",4],["Halhal","D","Venezia",4],["Moreno M.","D","Venezia",4],["Sagrado","D","Venezia",4],["Obrador","D","Sassuolo",4],["Cinquegrano","D","Sassuolo",4],["Badiashile","D","Napoli",4],["Sutalo J.","D","Lazio",4],["Juan Jesus","D","Venezia",4],["Caleta-Car","D","Sassuolo",4],["Diego Carlos","D","Parma",4],["Sugawara","D","Cagliari",4],["Patterson","D","Torino",4],["Helland","D","Bologna",3],["Holm","D","Bologna",3],["Alhassane","D","Bologna",3],["Kofler","D","Cagliari",3],["Mina","D","Cagliari",3],["Smolcic I.","D","Como",3],["Dragusin","D","Fiorentina",3],["Dodò","D","Fiorentina",3],["Cittadini","D","Frosinone",3],["Mitaj","D","Genoa",3],["Pavard","D","Inter",3],["Gaspar K.","D","Lecce",3],["Estupinan","D","Milan",3],["Bakoune","D","Monza",3],["Britschgi","D","Parma",3],["Rensch","D","Roma",3],["Kristensen T.","D","Atalanta",3],["Correia T.","D","Venezia",3],["Dembelè A.","D","Lecce",3],["Vitik","D","Bologna",2],["De Silvestri","D","Bologna",2],["Van Der Brempt","D","Sassuolo",2],["Ranieri L.","D","Fiorentina",2],["Amey","D","Frosinone",2],["Sabelli","D","Genoa",2],["Lazzari","D","Lazio",2],["Ndaba","D","Lecce",2],["Gabbia","D","Milan",2],["Walukiewicz","D","Sassuolo",2],["Ebosse","D","Udinese",2],["Bertola","D","Udinese",2],["Bella-Kotchap","D","Venezia",2],["Tchato","D","Frosinone",2],["Drobnic","D","Parma",2],["Rodriguez R.","D","Torino",2],["Grandu","D","Cagliari",2],["Hien","D","Atalanta",1],["Kossounou","D","Atalanta",1],["Idrissi R.","D","Cagliari",1],["Goldaniga","D","Como",1],["Parisi","D","Fiorentina",1],["Akpoguma","D","Frosinone",1],["Otoa","D","Genoa",1],["Puczka","D","Genoa",1],["Rugani","D","Juventus",1],["Pellegrini Lu.","D","Lazio",1],["Marusic","D","Lazio",1],["Jean","D","Lecce",1],["Antov","D","Monza",1],["Buongiorno","D","Napoli",1],["Marianucci","D","Napoli",1],["Valenti","D","Parma",1],["Carboni F.","D","Parma",1],["Candè","D","Sassuolo",1],["Pieragnolo","D","Sassuolo",1],["Biraghi","D","Torino",1],["Arizala","D","Udinese",1],["Schingtienne","D","Venezia",1],["Sverko","D","Venezia",1],["Gomes","D","Venezia",1],["Franjic","D","Venezia",1],["Aurelio","D","Cagliari",1],["Omar Fayed","D","Frosinone",1],["Terracciano F.","D","Milan",1],["Maye","D","Monza",1],["Kambwala","D","Como",1],["Drameh","D","Genoa",1],["Obric","D","Atalanta",1],["Pulisic","C","Milan",32],["Paz N.","C","Como",30],["Rabiot","C","Milan",30],["Zaccagni","C","Lazio",27],["Isaksen","C","Lazio",26],["Mora","C","Roma",26],["Calò","C","Frosinone",23],["Calhanoglu","C","Inter",23],["De Bruyne","C","Napoli",23],["Schmid","C","Frosinone",23],["Moreira","C","Milan",23],["Barella","C","Inter",22],["Frattesi","C","Lazio",22],["McTominay","C","Napoli",22],["Zalewski","C","Atalanta",19],["Messias","C","Genoa",19],["Pobega","C","Bologna",18],["Bernardeschi","C","Bologna",18],["Orsolini","C","Bologna",18],["Baturina","C","Como",18],["Taylor K.","C","Lazio",18],["Politano","C","Napoli",18],["Ekkelenkamp","C","Udinese",18],["Da Cunha","C","Como",17],["Diouf","C","Inter",17],["Zielinski","C","Inter",17],["Koopmeiners","C","Juventus",17],["Cristante","C","Roma",17],["Zaniolo","C","Udinese",17],["Mandragora","C","Torino",16],["Sucic P.","C","Inter",16],["Coulibaly L.","C","Lecce",16],["Konè M.","C","Roma",16],["Mastantuono","C","Fiorentina",16],["Cissè A.","C","Milan",16],["Conceicao","C","Juventus",15],["Njie","C","Fiorentina",15],["Elmas","C","Atalanta",15],["Cambiaghi","C","Bologna",14],["Alajbegovic","C","Juventus",14],["Dele-Bashiru","C","Lazio",14],["Kessiè","C","Atalanta",14],["Adopo","C","Cagliari",13],["Masini","C","Frosinone",13],["McKennie","C","Juventus",13],["Zhegrova","C","Juventus",13],["Belahyane","C","Lazio",13],["Modric","C","Milan",13],["Gilmour","C","Napoli",13],["Pisilli","C","Roma",13],["Matic","C","Sassuolo",13],["Mbangula","C","Bologna",13],["Ferguson","C","Bologna",12],["Romano","C","Cagliari",12],["Zerbin","C","Frosinone",12],["Jashari","C","Milan",12],["Lobotka","C","Napoli",12],["Ellertsson","C","Genoa",11],["Baldanzi","C","Genoa",11],["Cancellieri","C","Lazio",11],["Pessina","C","Monza",11],["Adzic","C","Sassuolo",11],["Hutchinson","C","Milan",11],["Samardzic","C","Atalanta",10],["Caqueret","C","Como",10],["Liberali","C","Como",10],["Fabbian","C","Parma",10],["Bakola","C","Sassuolo",10],["Thorstvedt","C","Sassuolo",10],["Gonzalez N.","C","Juventus",10],["Goncalves P.","C","Fiorentina",10],["El Shaarawy","C","Genoa",10],["Ederson D.S.","C","Atalanta",9],["Gaetano","C","Atalanta",9],["Gudmundsson A.","C","Lazio",9],["Traorè Hj.","C","Genoa",9],["Musah","C","Milan",9],["Chukwueze","C","Milan",9],["Akinsanmiro","C","Monza",9],["Vergara","C","Napoli",9],["Volpato","C","Sassuolo",9],["Cacciamani","C","Torino",9],["Fitz-Jim","C","Torino",9],["Gineitis","C","Torino",9],["Vlasic","C","Torino",9],["Basic","C","Venezia",9],["Braganca","C","Torino",9],["Lovric","C","Udinese",9],["Odgaard","C","Bologna",8],["Milla","C","Como",8],["Perrone","C","Como",8],["Atta","C","Fiorentina",8],["Cichella","C","Frosinone",8],["Rovella","C","Lazio",8],["Saelemaekers","C","Milan",8],["Zambo Anguissa","C","Napoli",8],["Karlstrom","C","Udinese",8],["Rowe","C","Atalanta",7],["Winks","C","Cagliari",7],["Fagioli","C","Fiorentina",7],["Frendrup","C","Genoa",7],["Douglas Luiz","C","Juventus",7],["Maleh","C","Lecce",7],["Colpani","C","Monza",7],["Keita M.","C","Parma",7],["Almqvist","C","Parma",7],["Casadei","C","Torino",7],["Piotrowski","C","Udinese",7],["Busio","C","Venezia",7],["Perez K.","C","Venezia",7],["Tourè I.","C","Monza",7],["Jones C.","C","Inter",7],["Sierro","C","Parma",7],["De Roon","C","Roma",6],["Pasalic","C","Atalanta",6],["Dominguez B.","C","Sassuolo",6],["Fadera","C","Cagliari",6],["Luis Henrique","C","Inter",6],["Mkhitaryan","C","Inter",6],["Monteiro J.","C","Lecce",6],["Sulemana I.","C","Sassuolo",5],["Deiola","C","Cagliari",5],["Fazzini","C","Cagliari",5],["Oulai","C","Fiorentina",5],["Ndour","C","Fiorentina",5],["Brescianini","C","Fiorentina",5],["Fini","C","Frosinone",5],["Locatelli","C","Juventus",5],["Gorter","C","Lecce",5],["Berisha M.","C","Lecce",5],["Zarraga","C","Udinese",5],["Sohm","C","Venezia",5],["Sow","C","Genoa",5],["Foe Ondoa","C","Monza",5],["Rodriguez Je.","C","Como",4],["Amorim","C","Genoa",4],["Ngom","C","Lecce",4],["Colombo L.","C","Monza",4],["Bernabè","C","Parma",4],["Oristanio","C","Torino",4],["Unai Gomez","C","Udinese",4],["Helgason","C","Venezia",4],["Sarr P.","C","Juventus",4],["Moro N.","C","Bologna",3],["Addai","C","Como",3],["Hasa","C","Frosinone",3],["Venturino","C","Genoa",3],["Meichtry","C","Genoa",3],["Stankovic A.","C","Inter",3],["Pierotti","C","Lecce",3],["Ricci S.","C","Como",3],["Loftus-Cheek","C","Milan",3],["Cremaschi","C","Parma",3],["Nicolussi Caviglia","C","Parma",3],["Ordonez C.","C","Parma",3],["Ilic","C","Lecce",3],["Dagasso","C","Venezia",3],["Pellegrini Lo.","C","Roma",3],["Massolin","C","Cagliari",3],["Wiafe","C","Genoa",3],["Amondarain","C","Bologna",2],["El Azzouzi O.","C","Bologna",2],["Lahdo","C","Como",2],["El Azzouzi A.","C","Frosinone",2],["Thuram K.","C","Juventus",2],["Fofana Sa.","C","Lecce",2],["Gandelman","C","Lecce",2],["Folorunsho","C","Monza",2],["Diallo O.","C","Parma",2],["Lipani","C","Sassuolo",2],["Ilkhan","C","Torino",2],["Aboukhlal","C","Torino",2],["Miller L.","C","Udinese",2],["Mout","C","Monza",2],["Jovanovic","C","Udinese",2],["Fernandez T.","C","Venezia",2],["Liteta","C","Cagliari",1],["Felici","C","Cagliari",1],["Kone B.","C","Frosinone",1],["Gelli F.","C","Frosinone",1],["Cataldi","C","Lazio",1],["Przyborek","C","Lazio",1],["Kaba","C","Lecce",1],["Ciurria","C","Monza",1],["Boloca","C","Sassuolo",1],["Konè I.","C","Sassuolo",1],["Chakvetadze","C","Udinese",1],["Duncan","C","Venezia",1],["Grillitsch","C","Frosinone",1],["Forson O.","C","Monza",1],["Laerke","C","Lecce",1],["Comotto","C","Milan",1],["Ciervo","C","Cagliari",1],["Gagliardini","C","Cagliari",1],["Libra","C","Bologna",1],["Malen","A","Roma",40],["Thuram","A","Inter",39],["Martinez L.","A","Inter",36],["Krstovic","A","Atalanta",32],["Esposito F.P.","A","Inter",30],["Douvikas","A","Como",28],["Varela G.","A","Monza",27],["Soulè","A","Roma",26],["Woltemade","A","Juventus",25],["Noslin","A","Lazio",24],["Ghedjemis","A","Frosinone",22],["Adams C.","A","Torino",22],["Esposito Se.","A","Sassuolo",21],["Osmajic","A","Genoa",21],["Raimondo","A","Frosinone",20],["Hojlund","A","Napoli",20],["Pellegrino M.","A","Fiorentina",20],["Maldini","A","Cagliari",19],["Simeone","A","Torino",19],["Kvernadze","A","Frosinone",18],["Robinson J.","A","Monza",18],["De Ketelaere","A","Atalanta",16],["Bonny","A","Inter",16],["Dybala","A","Roma",16],["Kolo Muani","A","Juventus",15],["Ramos G.","A","Milan",15],["Castro S.","A","Roma",15],["Pinamonti","A","Lazio",15],["Mota","A","Monza",14],["Lang","A","Napoli",14],["Laurientè","A","Sassuolo",14],["Romero D.","A","Parma",14],["Lontani","A","Parma",14],["Scamacca","A","Atalanta",13],["Mendy P.","A","Cagliari",13],["Diao","A","Como",13],["Kean","A","Como",12],["Berardi","A","Sassuolo",12],["Adams A.","A","Venezia",12],["Bobcek","A","Frosinone",12],["Piccoli","A","Bologna",11],["Boga","A","Juventus",11],["N'Dri","A","Lecce",11],["Nzola","A","Cagliari",11],["Raspadori","A","Atalanta",10],["Bowie","A","Sassuolo",10],["Kulenovic","A","Torino",10],["Yildiz","A","Juventus",9],["Elphege","A","Parma",9],["Davis K.","A","Udinese",9],["Zeballos","A","Monza",9],["Geubbels","A","Lecce",8],["Gueye","A","Udinese",8],["Adorante","A","Venezia",8],["Fatah","A","Lecce",8],["Birligea","A","Frosinone",8],["Beto","A","Fiorentina",8],["Dovbyk","A","Bologna",7],["Yeboah J.","A","Venezia",7],["Santos A.","A","Napoli",6],["Tourè E.","A","Parma",6],["Giovane","A","Napoli",5],["Abraham P.","A","Frosinone",5],["Vitinha O.","A","Genoa",4],["Colombo","A","Genoa",4],["Stulic","A","Lecce",4],["Kevin Carlos","A","Cagliari",4],["Gnonto","A","Fiorentina",4],["Pellegri","A","Torino",4],["Cutrone","A","Monza",3],["Neres","A","Napoli",3],["Lucca","A","Napoli",3],["Frigan","A","Parma",3],["Zapata D.","A","Torino",3],["Bayo V.","A","Udinese",3],["Trepy","A","Cagliari",2],["Camarda","A","Milan",2],["Lauberbach","A","Venezia",2],["Rrahmani Al.","A","Venezia",2],["Ngonge","A","Monza",2],["Enem","A","Bologna",2],["Sulemana K.","A","Atalanta",1],["Havel","A","Genoa",1],["Ekhator","A","Juventus",1],["Lisman","A","Venezia",1],["Milik","A","Juventus",1],["De Martis","A","Parma",1],["Robinho Junior","A","Genoa",1],["Skjellerup","A","Sassuolo",1],["Esteban","A","Lecce",1],["Vinciati","A","Udinese",1]];
+// Varianti di nome presenti nelle rose: chiave normalizzata e nome del listone.
+const aliasLiberi = {
+  "kalstrom": "karlstrom",
+  "folorusho": "folorunsho",
+  "waltemade": "woltemade",
+  "kamara": "kamarah",
+  "miranda": "mirandaj",
+  "chalobah": "chalobaht",
+  "molina": "molinan",
+  "taylor": "taylork",
+  "dekaetelare": "deketelaere",
+  "florianim": "florianimussolini",
+  "veiga": "veigad",
+  "gudmundsson": "gudmundssona",
+  "osmajnic": "osmajic",
+  "kossonou": "kossounou",
+  "leysen": "leysenf",
+  "jimenez": "jimeneza",
+  "cisse": "cissea",
+  "zapata": "zapatad",
+  "goncalves": "goncalvesp",
+  "pellegrino": "pellegrinom",
+  "sucic": "sucicp",
+  "kristovic": "krstovic",
+  "bayo": "bayov",
+  "ramonj": "ramon",
+  "samardcic": "samardzic",
+  "yldiz": "yildiz",
+  "sutalo": "sutaloj",
+  "dominguez": "dominguezb",
+  "elsharawi": "elshaarawy",
+  "varela": "varelag",
+  "sherry": "sherri",
+  "correia": "correiat",
+  "anguissa": "zamboanguissa",
+  "nicogonzales": "gonzalezn",
+  "sarr": "sarrp",
+  "mendy": "mendyp",
+  "yeboah": "yeboahj",
+  "gramos": "ramosg",
+  "loftuscheck": "loftuscheek",
+  "elbilaltoure": "touree",
+  "coutoyan": "couto",
+  "caretavar": "caletacar",
+  "espositopio": "espositofp",
+  "vazquez": "vasquez",
+  "aghedemjs": "ghedjemis",
+  "robinson": "robinsonj",
+  "milinkovicsavic": "milinkovicsavicv",
+  "kelly": "kellyl",
+  "piotrovski": "piotrowski",
+  "duglasluis": "douglasluiz",
+  "oiono": "oyonoa",
+  "miller": "millerl",
+  "ricci": "riccis",
+  "belhayane": "belahyane",
+  "braganha": "braganca",
+  "zegrhova": "zhegrova"
+};
+function normalizzaNome(value){
+  return String(value).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
+}
+function nomiOccupati(){
+  const occupati = new Set();
+  for(const [campionato,rose] of [["maxima",maxima],["minus",minus]]){
+    for(const giocatori of Object.values(rose)){
+      giocatori.forEach((nome,i)=>{
+        if(/\(svincolato\)/i.test(nome)) return;
+        let key = normalizzaNome(nome);
+        if(campionato==="maxima" && i<3 && key==="pessina") key=normalizzaNome("Pessina Mas.");
+        occupati.add(aliasLiberi[key] || key);
+      });
+    }
+  }
+  return occupati;
+}
+const nomiRuoli = {P:"Portieri",D:"Difensori",C:"Centrocampisti",A:"Attaccanti"};
+function escapeText(v){
+  return String(v ?? "—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function renderLiberi(){
+  const occupati=nomiOccupati();
+  const tutti=listone.filter(p=>!occupati.has(normalizzaNome(p[0])));
+  const query=normalizzaNome(document.getElementById("free-search").value);
+  const ruolo=document.getElementById("free-role").value;
+  const ordine=document.getElementById("free-sort").value;
+  const filtrati=tutti.filter(p=>(!ruolo || p[1]===ruolo) && (!query || normalizzaNome(p[0]).includes(query) || normalizzaNome(p[2]).includes(query)));
+  const sortByName=(a,b)=>a[0].localeCompare(b[0],"it",{sensitivity:"base"});
+  filtrati.sort((a,b)=>ordine==="quote" ? (Number(b[3]??-1)-Number(a[3]??-1) || sortByName(a,b)) : sortByName(a,b));
+  const grid=document.getElementById("freeGrid");
+  grid.classList.toggle("single",!!ruolo);
+  document.getElementById("free-count").textContent=filtrati.length===tutti.length ? tutti.length+" giocatori liberi" : filtrati.length+" di "+tutti.length+" giocatori liberi";
+  if(!filtrati.length){grid.innerHTML='<p class="free-empty">Nessun giocatore trovato.</p>';return;}
+  grid.innerHTML=Object.entries(nomiRuoli).filter(([r])=>!ruolo||r===ruolo).map(([r,label])=>{
+    const gruppo=filtrati.filter(p=>p[1]===r);
+    const righe=gruppo.map(p=>`<tr><td>${escapeText(p[0])}</td><td>${escapeText(p[2])}</td><td>${escapeText(p[3])}</td></tr>`).join("");
+    return `<article class="free-card"><h3>${label} (${gruppo.length})</h3><table aria-label="${label} liberi"><thead><tr><th>Calciatore</th><th>Squadra</th><th>Qt.</th></tr></thead><tbody>${righe||'<tr><td colspan="3">Nessun giocatore</td></tr>'}</tbody></table></article>`;
+  }).join("");
+}
+document.getElementById("free-search").addEventListener("input",renderLiberi);
+document.getElementById("free-role").addEventListener("change",renderLiberi);
+document.getElementById("free-sort").addEventListener("change",renderLiberi);
+
 function show(id,btn){
     document.querySelectorAll(".section").forEach(s=>s.style.display="none");
     document.getElementById(id).style.display="block";
@@ -176,6 +324,7 @@ function show(id,btn){
 
     document.querySelectorAll(".controls button").forEach(b=>b.classList.remove("active"));
     btn.classList.add("active");
+    if(id === "liberi") renderLiberi();
 
     scrollTo({top:0,behavior:"smooth"});
 }
